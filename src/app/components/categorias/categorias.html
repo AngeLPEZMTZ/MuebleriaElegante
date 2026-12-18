@@ -1,0 +1,57 @@
+<section class="container seccion-categorias">
+  <h3 class="center-align titulo-categorias">
+    Nuestros productos
+  </h3>
+  <p class="center-align">
+    Selecciona una categoría para conocer nuestros productos.
+  </p>
+ 
+  <div class="row center-align">
+    <button
+      *ngFor="let categoria of categorias"
+      type="button"
+      class="btn waves-effect waves-light boton-categoria"
+      [class.categoria-activa]="categoriaSeleccionada === categoria.id"
+      [attr.aria-pressed]="categoriaSeleccionada === categoria.id"
+      (click)="filtrarCategoria(categoria.id)">
+      <i [class]="categoria.icono"></i>
+      {{ categoria.nombre }}
+    </button>
+  </div>
+ 
+  <p class="cantidad-productos">
+    Productos encontrados: {{ productosFiltrados.length }}
+  </p>
+ 
+  <div class="row">
+    <div class="col s12 m6 l4"
+         *ngFor="let producto of productosFiltrados">
+      <div class="card hoverable tarjeta-producto">
+        <div class="card-image">
+          <img [src]="producto.imagen"
+               [alt]="producto.nombre"
+               class="imagen-producto">
+        </div>
+        <div class="card-content contenido-producto">
+          <span class="card-title nombre-producto">
+            {{ producto.nombre }}
+          </span>
+          <p class="descripcion-producto">
+            {{ producto.descripcion }}
+          </p>
+        </div>
+        <div class="card-action center-align">
+          <span class="precio-producto">
+            {{ producto.precio | currency:'MXN':'symbol':'1.2-2' }}
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card-panel center-align grey lighten-4"
+       *ngIf="productosFiltrados.length === 0">
+    <i class="fa-solid fa-box-open fa-2x"></i>
+    <p>No existen productos disponibles en esta categoría.</p>
+  </div>
+</section>
+

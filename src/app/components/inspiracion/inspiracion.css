@@ -1,0 +1,152 @@
+/* Contenedor y portada */
+.inspiracion {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: #f8f3e9;
+  color: #253d32;
+}
+.portada {
+  min-height: 480px;
+  display: flex;
+  align-items: center;
+  padding: 65px 8%;
+  background:
+    linear-gradient(90deg, rgba(12, 37, 28, .92),
+      rgba(12, 37, 28, .42)),
+    url('../../../../public/img/inspiracion/portada.jpg') center / cover;
+  color: #fff;
+}
+.portada-contenido { max-width: 570px; }
+.etiqueta {
+  letter-spacing: 3px;
+  color: #f6d77b;
+  font-weight: bold;
+}
+.portada h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(2.3rem, 5vw, 4.2rem);
+  line-height: 1.08;
+  margin: 18px 0;
+}
+.portada p { font-size: 1.15rem; }
+.nieve-btn {
+  margin-top: 18px;
+  background: #8e303c;
+  border-radius: 25px;
+  text-transform: none;
+}
+.nieve-btn:hover, .nieve-btn:focus { background: #73232d; }
+/* Copos de nieve */
+.nieve {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 3;
+}
+.copo {
+  position: absolute;
+  top: 0;
+  color: #fff;
+  opacity: .85;
+  text-shadow: 0 0 5px rgba(50, 76, 70, .6);
+  animation-name: caer;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+@keyframes caer {
+  0% { top: -35px; transform: translateX(-20px) rotate(0deg); }
+  100% { top: 100%; transform: translateX(35px) rotate(360deg); }
+}
+/* Serie de luces decorativas */
+.luces {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-around;
+  gap: 3px;
+  padding: 9px 5px;
+  z-index: 4;
+  pointer-events: none;
+}
+.luces span {
+  width: 9px;
+  height: 15px;
+  border-radius: 45%;
+  box-shadow: 0 0 12px 2px currentColor;
+  color: #f6d77b;
+  animation: brillar 2s infinite alternate;
+}
+@keyframes brillar {
+  from { opacity: .55; }
+  to { opacity: 1; }
+}
+/* Colecciones y galería */
+.contenido { padding: 42px 0 30px; }
+.contenido h2 {
+  font-family: Georgia, serif;
+  text-align: center;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  margin: 15px 0;
+}
+.introduccion {
+  text-align: center;
+  color: #506456;
+  margin-bottom: 30px;
+}
+.colecciones { display: flex; flex-wrap: wrap; }
+.colecciones .col { margin-bottom: 20px; }
+.tarjeta {
+  border-radius: 14px;
+  overflow: hidden;
+  transition: transform .3s;
+  height: 100%;
+}
+.tarjeta:hover { transform: translateY(-5px); }
+.tarjeta .card-image img {
+  width: 100%;
+  height: 225px;
+  object-fit: cover;
+}
+.tarjeta .card-content { min-height: 150px; }
+.tarjeta h3 {
+  font-size: 1.3rem;
+  color: #8e303c;
+  margin: 0 0 12px;
+}
+.galeria figure { margin: 0 0 22px; }
+.galeria img {
+  width: 100%;
+  height: 175px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.galeria figcaption {
+  text-align: center;
+  margin-top: 8px;
+}
+.mensaje {
+  padding: 28px 20px;
+  background: #204334;
+  color: #fff;
+  border-radius: 14px;
+  font-family: Georgia, serif;
+  font-size: 1.35rem;
+}
+.mensaje i { color: #f6d77b; }
+/* Adaptación a pantallas pequeñas */
+@media (max-width: 600px) {
+  .portada { min-height: 440px; padding: 65px 7%; }
+  .tarjeta .card-image img { height: 240px; }
+  .tarjeta .card-content { min-height: 0; }
+  .galeria img { height: 205px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .copo { display: none; }
+  .luces span { animation: none; }
+  .tarjeta { transition: none; }
+  .tarjeta:hover { transform: none; }
+}

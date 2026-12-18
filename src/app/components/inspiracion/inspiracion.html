@@ -1,0 +1,67 @@
+<section class="inspiracion">
+  <div class="luces" aria-hidden="true">
+    <span *ngFor="let luz of luces"
+          [style.background-color]="luz.color"
+          [style.animation-delay.s]="luz.retraso">
+    </span>
+  </div>
+  <div class="nieve" *ngIf="nieveActiva" aria-hidden="true">
+    <i *ngFor="let copo of copos"
+       class="fa-solid fa-snowflake copo"
+       [style.left.%]="copo.izquierda"
+       [style.font-size.px]="copo.tamano"
+       [style.animation-duration.s]="copo.duracion"
+       [style.animation-delay.s]="copo.retraso">
+    </i>
+  </div>
+  <header class="portada">
+    <div class="portada-contenido">
+      <p class="etiqueta">INSPIRACIÓN DE TEMPORADA</p>
+      <h1>La magia de la Navidad comienza en casa</h1>
+      <p>Llena tus espacios de luz, calidez y tradición.</p>
+      <button type="button" class="btn nieve-btn"
+              (click)="alternarNieve()"
+              [attr.aria-pressed]="nieveActiva">
+        <i class="fa-solid fa-snowflake" aria-hidden="true"></i>
+        {{ nieveActiva ? 'Desactivar nieve' : 'Activar nieve' }}
+      </button>
+    </div>
+  </header>
+  <div class="container contenido">
+    <h2>Ideas para una Navidad inolvidable</h2>
+    <p class="introduccion">
+      Encuentra tu estilo y transforma cada rincón de tu hogar.
+    </p>
+    <div class="row colecciones">
+      <article class="col s12 m6 l4"
+               *ngFor="let coleccion of colecciones">
+        <div class="card tarjeta">
+          <div class="card-image">
+            <img [src]="'img/inspiracion/' + coleccion.imagen"
+                 [alt]="coleccion.nombre" loading="lazy">
+          </div>
+          <div class="card-content">
+            <h3>
+              <i [class]="coleccion.icono" aria-hidden="true"></i>
+              {{ coleccion.nombre }}
+            </h3>
+            <p>{{ coleccion.descripcion }}</p>
+          </div>
+        </div>
+      </article>
+    </div>
+    <h2>Rincones que inspiran</h2>
+    <div class="row galeria">
+      <figure class="col s12 m6 l3"
+              *ngFor="let foto of galeria">
+        <img [src]="'img/inspiracion/' + foto.imagen"
+             [alt]="foto.titulo" loading="lazy">
+        <figcaption>{{ foto.titulo }}</figcaption>
+      </figure>
+    </div>
+    <div class="mensaje center-align">
+      <i class="fa-solid fa-star" aria-hidden="true"></i>
+      <p>Los pequeños detalles crean grandes recuerdos.</p>
+    </div>
+  </div>
+</section>

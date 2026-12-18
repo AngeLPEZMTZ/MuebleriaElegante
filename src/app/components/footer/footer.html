@@ -1,0 +1,27 @@
+<footer class="page-footer footer-decoracion" id="footer">
+  <div class="container">
+    <div class="row footer-contenido">
+      <div class="col s12 m6">
+        <h5>Decoración Mexicana</h5>
+        <p>Transformamos tus espacios con detalles únicos,
+          creatividad y tradición mexicana.</p>
+      </div>
+      <div class="col s12 m6 footer-redes">
+        <h5>Síguenos en redes sociales</h5>
+        <p>Descubre nuestros productos y novedades.</p>
+        <ul class="redes-lista">
+          <li *ngFor="let red of redes">
+            <a [href]="red.link" target="_blank"
+               rel="noopener noreferrer" [attr.aria-label]="red.nombre">
+              <i [class]="red.icono" aria-hidden="true"></i>
+              <span>{{ red.nombre }}</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-copyright">
+    <div class="container center-align">{{ copyrigth }}</div>
+  </div>
+</footer>

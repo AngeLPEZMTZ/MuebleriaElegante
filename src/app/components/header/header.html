@@ -1,0 +1,11 @@
+<div class="slider" #sliderHeader id="inicio">
+    <ul class="slides" >
+      <li *ngFor="let item of inicio">
+        <img src="{{ item.img }}"> <!-- random image -->
+        <div class="caption right-align ">
+          <h3>{{ item.titulo | uppercase }}</h3>
+          <h5>{{ item.descripcion | lowercase }}</h5>
+        </div>
+      </li>
+    </ul>
+  </div>

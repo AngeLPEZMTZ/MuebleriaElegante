@@ -1,0 +1,167 @@
+<form #contactoForm="ngForm" (ngSubmit)="guardar()" >
+<section id="contacto">
+    <div class="container">
+        <div class="row">
+            <div class="col s12 center-align">
+               <h1>{{ titulo }}</h1> 
+            </div>
+        </div>
+        <div class="row">
+            <div class="col s12 input-field">
+                <input type="text" name="nombre" id="nombre" required pattern="[A-Za-z\sÁÉÍÓÚáéíóúÑñÜü]{10,60}"minlength="10" maxlength="60" class="validate" [(ngModel)]="formulario.nombre" #nombreCtrl="ngModel">
+                <label for="nombre">{{nombre}}</label>
+                <small class="red-text" *ngIf="nombreCtrl.invalid && nombreCtrl.touched">Nombre inválido.</small>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col s12 input-field">
+                <input type="email" name="email" id="email" required class="validate" [(ngModel)]="formulario.email" #emailCtrl="ngModel">
+                <label for="email">{{ email }}</label>
+                <small class="red-text" *ngIf="nombreCtrl.invalid && nombreCtrl.touched">Correo inválido.</small>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col s12 input-field">
+                <input type="text" name="telefono" id="telefono" required class="validate"  maxlength="10" [(ngModel)]="formulario.telefono" #telefonoCtrl="ngModel">
+                <label for="telefono">{{telefono}}</label>
+                <small class="red-text" *ngIf="nombreCtrl.invalid && nombreCtrl.touched">Ingresa 10 dígitos.</small>
+            </div>
+        </div>
+        <div class="row">
+  <div class="col s12 input-field">
+    <select name="genero" id="genero"
+      [(ngModel)]="formulario.genero"
+      #generoCtrl="ngModel" required>
+      <option value="" disabled>[Selecciona]</option>
+      <option value="Femenino">Femenino</option>
+      <option value="Masculino">Masculino</option>
+      <option value="No Binario">No Binario</option>
+    </select>
+    <label for="genero">{{ genero }}</label>
+    <small class="red-text"
+      *ngIf="generoCtrl.invalid && generoCtrl.touched">
+      Selecciona un género.
+    </small>
+  </div>
+</div>
+        <div class="row">
+            <div class="col s12">
+                <label >{{productosInteres}}</label>
+                <ul>
+      <li *ngFor="let producto of listaProductos">
+        <p><label>
+          <input type="checkbox" [value]="producto"
+            [checked]="formulario.productosInteres.includes(producto)"
+            (change)="seleccionarProducto(producto, $event)" />
+          <span>{{ producto }}</span>
+        </label></p>
+      </li>
+    </ul> 
+            </div>
+        </div>
+        <div class="row">
+            <div class="col s12">
+                <label>{{tipoContacto}}</label>
+                <ul>
+                    <li>
+                        <p>
+                          <label>
+                            <input name="tipoContacto" value="Facturacion"  type="radio"  checked [(ngModel)]="formulario.tipoContacto" required> 
+                            <span>Facturacion</span>
+                          </label>
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                          <label>
+                            <input name="tipoContacto" value="nuevos-productos"  type="radio" checked [(ngModel)]="formulario.tipoContacto" required> 
+                            <span>Nuevos productos</span>
+                          </label>
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                          <label>
+                            <input name="tipoContacto" value="seguimiento"  type="radio" checked [(ngModel)]="formulario.tipoContacto" required> 
+                            <span>Seguimiento de pedido</span>
+                          </label>
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                          <label>
+                            <input name="tipoContacto" value="queja-sugerencia"  type="radio" checked [(ngModel)]="formulario.tipoContacto" required>
+                            <span>Queja o sugerencia</span>
+                          </label>
+                        </p>
+                    </li>
+                </ul>
+            </div>
+            <div class="row">
+                <div class="col s12 input-field">
+                    <textarea name="comentarios" id="comentarios" class="materialize-textarea" pattern="[A-Za-z\sÁÉÍÓÚáéíóúÑñÜü]{0,200}" maxlength="200" [(ngModel)]="formulario.comentarios"></textarea>
+                    <label for="comentarios ">{{comentarios}}</label>
+                </div>
+            </div>
+            <div class="row">
+  <div class="col s12 center-align">
+    <button type="submit" id="guardar" name="guardar"
+      class="btn cyan" [disabled]="contactoForm.invalid || guardando">
+      {{ guardando ? 'Procesando...' :
+        (idEditar ? 'Actualizar' : 'Guardar') }}
+    </button>
+    <button type="button" id="limpiar" name="limpiar"
+      class="btn amber" [disabled]="guardando" (click)="limpiar()">
+      {{ idEditar ? 'Cancelar edición' : 'Limpiar' }}
+    </button>
+  </div>
+</div>
+        </div>
+    </div>
+</section>
+</form>
+<div class="card">
+  <div class="card-content">
+    <h5>Solicitudes registradas</h5>
+    <div class="tabla-contenedor">
+      <table class="striped highlight responsive-table">
+        <thead>
+          <tr>
+            <th>Cliente</th><th>Correo</th><th>Teléfono</th>
+            <th>Género</th><th>Productos de interés</th>
+            <th>Tipo de contacto</th><th>Comentarios</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let s of solicitudes">
+            <td>{{ s.nombre }}</td>
+            <td>{{ s.email }}</td>
+            <td>{{ s.telefono }}</td>
+            <td>{{ s.genero || 'Sin especificar' }}</td>
+            <td>{{ s.productosInteres.length
+              ? s.productosInteres.join(', ') : 'Sin productos' }}</td>
+            <td>{{ s.tipoContacto }}</td>
+            <td>{{ s.comentarios }}</td>
+            <td class="acciones">
+              <button type="button" class="btn-small blue"
+                [disabled]="guardando" (click)="editar(s)">Editar</button>
+              <button type="button" class="btn-small red"
+                [disabled]="guardando" (click)="eliminar(s)">Eliminar</button>
+            </td>
+          </tr>
+          <tr *ngIf="cargandoSolicitudes">
+  <td colspan="8" class="center-align">Cargando solicitudes...</td>
+</tr>
+<tr *ngIf="!cargandoSolicitudes && error">
+  <td colspan="8" class="center-align red-text">{{ error }}</td>
+</tr>
+<tr *ngIf="!cargandoSolicitudes && !error && solicitudes.length === 0">
+  <td colspan="8" class="center-align">Sin solicitudes registradas.</td>
+</tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
